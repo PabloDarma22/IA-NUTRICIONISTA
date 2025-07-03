@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 class User(BaseModel):
     telegram_id: int
+    sex: str
     name: str
     age: int
     height_cm: str
