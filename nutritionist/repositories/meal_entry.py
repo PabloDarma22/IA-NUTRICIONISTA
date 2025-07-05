@@ -3,6 +3,7 @@ from tinydb import Query
 from nutritionist.models import MealEntry
 from nutritionist.repositories.base_repository import BaseRepository
 from datetime import datetime
+import json
 
 
 class MealEntryRepository(BaseRepository):
@@ -30,7 +31,7 @@ class MealEntryRepository(BaseRepository):
             proteins=proteins,
             fats=fats
         )
-        self.meal_entry_table.insert(meal_entry.model_dump())
+        self.meal_entry_table.insert(json.loads(meal_entry.model_dump_json()))
         return meal_entry
 
 
@@ -50,6 +51,13 @@ class MealEntryRepository(BaseRepository):
     def update_meal_entry(self, meal_entry_id: int, **kwargs) -> None:
         MealEntryQuery = Query()
         self.meal_entry_table.update(kwargs, MealEntryQuery.id == meal_entry_id)
+
+    def get_meal_entry_by_id(self, meal_entry_id: int) -> Optional[MealEntry]:
+        MealEntryQuery = Query()
+        results = self.meal_entry_table.search(MealEntryQuery.id == meal_entry_id)
+        if results:
+            return MealEntry(**results[0])
+        return None
 
 
     def delete_meal_entry(self, meal_entry_id: int) -> None:

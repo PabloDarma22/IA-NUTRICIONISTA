@@ -33,9 +33,9 @@ class UserRepository(BaseRepository):
         self.user_table.insert(user.model_dump())
         return user
 
-    def get_user_by_id(self, user_id: int) -> Optional[User]:
+    def get_user_by_telegram_id(self, telegram_id: int) -> Optional[User]:
         UserQuery = Query()
-        result = self.user_table.get(UserQuery.id == user_id)
+        result = self.user_table.get(UserQuery.telegram_id == telegram_id)
         if isinstance(result, dict):
             return User(**result)
         return None
@@ -63,6 +63,7 @@ class UserRepository(BaseRepository):
 
         UserQuery = Query()
         self.user_table.update(update_data, UserQuery.id == user_id)
+
 
     def delete_user(self, user_id: int) -> None:
         UserQuery = Query()
