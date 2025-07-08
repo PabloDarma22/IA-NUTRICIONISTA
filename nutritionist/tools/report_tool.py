@@ -1,11 +1,11 @@
 from typing import Optional
 from langchain.tools import BaseTool
 from langchain_openai import ChatOpenAI
-from nutritionist.models import User, weight_history
-from nutritionist.repositories.report import ReportRepository
-from nutritionist.repositories.user import UserRepository
-from nutritionist.repositories.meal_entry import MealEntryRepository
-from nutritionist.repositories.weight_history import WeightHistoryRepository
+from models import User, weight_history
+from repositories.report import ReportRepository
+from repositories.user import UserRepository
+from repositories.meal_entry import MealEntryRepository
+from repositories.weight_history import WeightHistoryRepository
 
 
 class ReportTool(BaseTool):

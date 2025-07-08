@@ -1,7 +1,7 @@
 from langchain.tools import BaseTool
 from typing import Optional, Any, Dict
-from nutritionist.repositories.meal_entry import MealEntryRepository
-from nutritionist.repositories.user import UserRepository
+from repositories.meal_entry import MealEntryRepository
+from repositories.user import UserRepository
 
 class MealEntryTool(BaseTool):
     name: str = "meal_entry"

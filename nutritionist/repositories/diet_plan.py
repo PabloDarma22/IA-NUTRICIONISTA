@@ -1,7 +1,7 @@
-from nutritionist.models.diet_plan import DietPlan
+from models.diet_plan import DietPlan
 from typing import Optional, List
 from tinydb import Query
-from nutritionist.repositories.base_repository import BaseRepository
+from repositories.base_repository import BaseRepository
 import json
 
 class DietPlanRepository(BaseRepository):
