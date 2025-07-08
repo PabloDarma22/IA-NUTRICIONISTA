@@ -2,15 +2,15 @@ import os
 from tabnanny import verbose 
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
-from nutritionist.chat.memory import SqliteMemory
+from chat.memory import SqliteMemory
 from langchain.agents import initialize_agent, AgentType
-from nutritionist.tools.food_analyser_tool import FoodImageAnalyzerTool
-from nutritionist.tools.user_registration_tool import UserRegistrationTool
-from nutritionist.tools.user_info_tool import UserInfoTool
-from nutritionist.tools.diet_plan_tool import DietPlanTool
-from nutritionist.tools.weight_update_tool import WeightUpdateTool
-from nutritionist.tools.meal_entry_tool import MealEntryTool
-from nutritionist.tools.report_tool import ReportTool
+from tools.food_analyser_tool import FoodImageAnalyzerTool
+from tools.user_registration_tool import UserRegistrationTool
+from tools.user_info_tool import UserInfoTool
+from tools.diet_plan_tool import DietPlanTool
+from tools.weight_update_tool import WeightUpdateTool
+from tools.meal_entry_tool import MealEntryTool
+from tools.report_tool import ReportTool
 
 load_dotenv()
 
