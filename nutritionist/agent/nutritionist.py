@@ -1,4 +1,5 @@
 import os
+from pydantic import SecretStr
 from tabnanny import verbose 
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
@@ -12,7 +13,9 @@ from tools.weight_update_tool import WeightUpdateTool
 from tools.meal_entry_tool import MealEntryTool
 from tools.report_tool import ReportTool
 
+
 load_dotenv()
+# print("OPENAI_API_KEY:", os.getenv("OPENAI_API_KEY"))
 
 
 SYSTEM_PROMPT = '''
@@ -42,12 +45,12 @@ SYSTEM_PROMPT = '''
 
 class NutritionistAgent:
     def __init__(self, session_id: str):
+
         self.session_id = session_id
 
         self.llm = ChatOpenAI(
-            model = 'gpt-4o-mini',
-            temperature = 0.1,
-            # openai_api_key = os.getenv('OPEN_AI_KEY')
+            model='gpt-4o-mini',
+            temperature=0.1
         )
 
         self.memory = SqliteMemory(session_id).history 
