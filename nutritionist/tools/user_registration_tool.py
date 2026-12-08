@@ -49,10 +49,9 @@ class UserRegistrationTool(BaseTool):
             user = self._user_repo.get_user_by_telegram_id(telegram_id)
             if user:
                 updated_user = self._user_repo.update_user(**user_data)
-                if updated_user and hasattr(updated_user, "name"):
-                    return f"Informações atualizadas com sucesso."
-                else:
+                if updated_user:
                     return "Informações atualizadas com sucesso."
+                return "Nenhuma informação foi alterada no perfil."
 
             new_user = self._user_repo.create_user(**user_data)
             if new_user and hasattr(new_user, "name"):

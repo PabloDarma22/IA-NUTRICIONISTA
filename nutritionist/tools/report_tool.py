@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Optional
 from langchain.tools import BaseTool
 from langchain_openai import ChatOpenAI
@@ -29,9 +30,15 @@ class ReportTool(BaseTool):
             if not user:
                 return "Usuário não encontrado. Por favor, registre o usuário primeiro."
 
-            meal_entry = self._meal_entry_repo.get_meal_entry_by_id(telegram_id)
-            meal_entries = [meal_entry] if meal_entry else []
-            weight_history = self._weight_history_repo.get_weight_history(telegram_id)
+            requested_date = datetime.fromisoformat(report_date)
+            meal_entries = self._meal_entry_repo.get_meal_entries_by_user_and_date(
+                telegram_id, requested_date
+            )
+            weight_history = [
+                entry
+                for entry in self._weight_history_repo.get_weight_history(telegram_id)
+                if entry.date.date() == requested_date.date()
+            ]
 
             report_content = self._generate_report_content(user, meal_entries, weight_history, report_date)
 

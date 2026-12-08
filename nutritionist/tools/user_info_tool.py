@@ -1,6 +1,6 @@
-from tkinter import N
 from langchain.tools import BaseTool
 from repositories.user import UserRepository
+from repositories.weight_history import WeightHistoryRepository
 
 class UserInfoTool(BaseTool):
     name: str = "user_info"
@@ -12,6 +12,7 @@ class UserInfoTool(BaseTool):
     def __init__(self):
         super().__init__()
         self._user_repo = UserRepository()
+        self._weight_history_repo = WeightHistoryRepository()
 
     
     def _run(self, telegram_id: int) -> str: 
@@ -20,12 +21,15 @@ class UserInfoTool(BaseTool):
             if not user:
                 return f"Usuário não encontrado."
 
+            history = self._weight_history_repo.get_weight_history(telegram_id)
+            weight_kg = history[-1].weight_kg if history else user.weight_kg
+
             user_info = (
                 f"Nome: {user.name}\n"
                 f"Sexo: {user.sex}\n"
                 f"Idade: {user.age}\n"
                 f"Altura: {user.height_cm}\n"
-                f"Peso: {user.weight_kg}\n"
+                f"Peso: {weight_kg}\n"
                 f"Diabetes: {'Sim' if user.has_diabetes else 'Não'}\n"
                 f"Objetivo: {user.goal}\n"
             )

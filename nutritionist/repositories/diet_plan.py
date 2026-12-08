@@ -2,7 +2,6 @@ from models.diet_plan import DietPlan
 from typing import Optional, List
 from tinydb import Query
 from repositories.base_repository import BaseRepository
-import json
 
 class DietPlanRepository(BaseRepository):
     def __init__(self):
@@ -15,7 +14,7 @@ class DietPlanRepository(BaseRepository):
             details=plan_details
         )
 
-        self.diet_plan_table.insert(json.loads(new_diet_plan.model_dump_json()))
+        self.diet_plan_table.insert(new_diet_plan.model_dump(mode="json"))
         return new_diet_plan
 
 
@@ -29,12 +28,11 @@ class DietPlanRepository(BaseRepository):
     
     def get_latest_diet_plan_for_user(self, telegram_id: int) -> Optional[DietPlan]:
         DietPlanQuery = Query()
-        plans = self.diet_plan_table.search(DietPlanQuery.telegram_id == telegram_id)
+        plans = self.diet_plan_table.search(DietPlanQuery.user_id == telegram_id)
         if not plans:
             return None
         
-        latest_plan = sorted(plans, key=lambda plan: plan["created_at"], reverse=True)[0]
-        return DietPlan(**latest_plan)
+        return max((DietPlan(**plan) for plan in plans), key=lambda plan: plan.created_at)
     
 
     def update_diet_plan(self, plan_id: int, plan_details: str) -> Optional[DietPlan]:

@@ -16,7 +16,7 @@ class WeightHistoryRepository(BaseRepository):
             user_id=user_id,
             weight_kg=weight_kg
         )
-        self.weight_history_table.insert(weight_entry.model_dump())
+        self.weight_history_table.insert(weight_entry.model_dump(mode="json"))
         return weight_entry
 
     

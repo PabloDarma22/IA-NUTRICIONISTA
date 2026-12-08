@@ -2,7 +2,7 @@ import logging
 import asyncio
 import os
 from tracemalloc import start 
-from dotenv import load_dotenv
+import config  # Carrega o .env da raiz antes de inicializar os serviços.
 from pyrogram.enums import ChatAction
 from pyrogram.handlers.message_handler import MessageHandler
 from pyrogram.handlers import message_handler
@@ -13,7 +13,7 @@ from agent.nutritionist import NutritionistAgent
 
 
 
-load_dotenv()
+
 
 
 class TelegramBot:
@@ -79,10 +79,10 @@ class TelegramBot:
 
         await client.send_chat_action(chat_id=message.chat.id, action=ChatAction.TYPING)
 
-        agent = NutritionistAgent(session_id=str(user_id))
+        agent = NutritionistAgent(telegram_id=user_id)
 
         try:
-            response = agent.run(f'telegram_id: {user_id}' + f'mensagem: {user_input}')
+            response = agent.run(user_input)
         except Exception as e:
             self.logger.error(f"Erro ao processar a mensagem do usuário {user_id}: {e}", exc_info=True)
             response = "Desculpe ocorreu um erro ao processar a sua solicitação. Por favor, tente novamente."
@@ -103,7 +103,7 @@ class TelegramBot:
         photo_path = os.path.join(storage_dir, photo_file_name)
         await message.download(file_name=photo_path)
 
-        agent = NutritionistAgent(session_id=str(user_id))
+        agent = NutritionistAgent(telegram_id=user_id)
 
         try:
             response = agent.run(photo_path)

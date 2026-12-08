@@ -50,7 +50,8 @@ class UserRepository(BaseRepository):
         weight_kg: str,
         has_diabetes: str,
         goal: str
-    ) -> None:
+    ) -> bool:
+        """Retorna True somente quando um perfil foi efetivamente alterado."""
         update_data = {
             "name": name,
             "sex": sex,
@@ -61,8 +62,14 @@ class UserRepository(BaseRepository):
             "goal": goal
         }
 
-        UserQuery = Query()
-        self.user_table.update(update_data, UserQuery.id == telegram_id)
+        def needs_update(record):
+            return any(record.get(key) != value for key, value in update_data.items())
+
+        updated_ids = self.user_table.update(
+            update_data,
+            lambda record: record.get("telegram_id") == telegram_id and needs_update(record),
+        )
+        return bool(updated_ids)
 
 
     def delete_user(self, user_id: int) -> None:

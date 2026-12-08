@@ -1,8 +1,8 @@
 import os
 from pydantic import SecretStr
-from tabnanny import verbose 
+from tabnanny import verbose
 from langchain_openai import ChatOpenAI
-from dotenv import load_dotenv
+import config  # Carrega o .env da raiz antes de inicializar os serviços.
 from chat.memory import SqliteMemory
 from langchain.agents import initialize_agent, AgentType
 from tools.food_analyser_tool import FoodImageAnalyzerTool
@@ -12,10 +12,11 @@ from tools.diet_plan_tool import DietPlanTool
 from tools.weight_update_tool import WeightUpdateTool
 from tools.meal_entry_tool import MealEntryTool
 from tools.report_tool import ReportTool
+from tools.user_scope import bind_user_tool
 
 
-load_dotenv()
-# print("OPENAI_API_KEY:", os.getenv("OPENAI_API_KEY"))
+
+
 
 
 SYSTEM_PROMPT = '''
@@ -44,25 +45,30 @@ SYSTEM_PROMPT = '''
 
 
 class NutritionistAgent:
-    def __init__(self, session_id: str):
+    def __init__(self, telegram_id: int):
 
-        self.session_id = session_id
+        if type(telegram_id) is not int or telegram_id <= 0:
+            raise ValueError("ID do remetente inválido.")
+        self.session_id = str(telegram_id)
 
         self.llm = ChatOpenAI(
             model='gpt-4o-mini',
             temperature=0.1
         )
 
-        self.memory = SqliteMemory(session_id).history 
+        self.memory = SqliteMemory(self.session_id).history
 
-        self.tools = [
-            FoodImageAnalyzerTool(),
+        user_tools = [
             UserRegistrationTool(),
             UserInfoTool(),
             DietPlanTool(),
             WeightUpdateTool(),
             MealEntryTool(),
             ReportTool()
+        ]
+
+        self.tools = [FoodImageAnalyzerTool()] + [
+            bind_user_tool(tool, telegram_id) for tool in user_tools
         ]
 
         self.agent= initialize_agent(

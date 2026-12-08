@@ -1,10 +1,10 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from datetime import datetime, timezone
 from typing import Optional
 
 class MealEntry(BaseModel):
     user_id: int
-    timestamp:  datetime = datetime.now(timezone.utc)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     meal_description: str
     image_path: Optional[str] = None
     calories: Optional[str] = None

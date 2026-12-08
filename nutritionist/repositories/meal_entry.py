@@ -3,7 +3,6 @@ from tinydb import Query
 from models import MealEntry
 from repositories.base_repository import BaseRepository
 from datetime import datetime
-import json
 
 
 class MealEntryRepository(BaseRepository):
@@ -31,19 +30,19 @@ class MealEntryRepository(BaseRepository):
             proteins=proteins,
             fats=fats
         )
-        self.meal_entry_table.insert(json.loads(meal_entry.model_dump_json()))
+        self.meal_entry_table.insert(meal_entry.model_dump(mode="json"))
         return meal_entry
 
 
     def get_meal_entries_by_user_and_date(self, user_id: int, date: datetime) -> List[MealEntry]:
-        start_date = datetime.combine(date.date(), datetime.min.time())
-        end_date = datetime.combine(date.date(), datetime.max.time())
+        target_date = date.date()
 
         MealEntryQuery = Query()
         results = self.meal_entry_table.search(
             (MealEntryQuery.user_id == user_id) &
-            (MealEntryQuery.timestamp >= start_date) &
-            (MealEntryQuery.timestamp <= end_date)
+            MealEntryQuery.timestamp.test(
+                lambda value: datetime.fromisoformat(value).date() == target_date
+            )
         )
         return [MealEntry(**entry) for entry in results]
 

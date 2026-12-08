@@ -3,7 +3,6 @@ from tinydb import Query
 from models import Report
 from repositories.base_repository import BaseRepository
 from datetime import datetime
-import json
 
 
 class ReportRepository(BaseRepository):
@@ -17,7 +16,7 @@ class ReportRepository(BaseRepository):
             user_id=user_id,
             content=content
         )
-        self.report_table.insert(json.loads(report.model_dump_json()))
+        self.report_table.insert(report.model_dump(mode="json"))
         return report
 
 
@@ -25,7 +24,7 @@ class ReportRepository(BaseRepository):
         ReportQuery = Query()
         results = self.report_table.search(
             (ReportQuery.user_id == user_id) &
-            (ReportQuery.date.test(lambda d: datetime.fromisoformat(d["date"]).date() == date.date()))
+            (ReportQuery.date.test(lambda d: datetime.fromisoformat(d).date() == date.date()))
         )
         return [Report(**report) for report in results]
 

@@ -1,4 +1,4 @@
-from typing import Self
+from config import MEMORY_DB_URL
 from langchain.memory import ConversationBufferMemory
 from langchain_community.chat_message_histories import SQLChatMessageHistory
 
@@ -6,7 +6,7 @@ from langchain_community.chat_message_histories import SQLChatMessageHistory
 MEMORY_KEY = "chat_history"
 
 class SqliteMemory(SQLChatMessageHistory):
-    def __init__(self, session_id: str, db_path: str = "sqlite:///memory.db"):
+    def __init__(self, session_id: str, db_path: str = MEMORY_DB_URL):
         super().__init__(
             session_id=session_id, connection=db_path
         )
