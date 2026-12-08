@@ -1,7 +1,7 @@
 import os
 from pydantic import SecretStr
 from tabnanny import verbose
-from langchain_openai import ChatOpenAI
+from llm import create_llm, APIError, LIMIT_MESSAGE
 import config  # Carrega o .env da raiz antes de inicializar os serviços.
 from chat.memory import SqliteMemory
 from langchain.agents import initialize_agent, AgentType
@@ -51,10 +51,7 @@ class NutritionistAgent:
             raise ValueError("ID do remetente inválido.")
         self.session_id = str(telegram_id)
 
-        self.llm = ChatOpenAI(
-            model='gpt-4o-mini',
-            temperature=0.1
-        )
+        self.llm = create_llm()
 
         self.memory = SqliteMemory(self.session_id).history
 
@@ -84,6 +81,8 @@ class NutritionistAgent:
         try:
             response = self.agent.invoke({"input": input_text})
             return response.get('output', 'Desculpe, não consegui obter uma resposta.')
+        except APIError:
+            return LIMIT_MESSAGE
         except Exception as err:
             print(err)
             return 'Desculpe não consegui processar a sua solicitação. Tente novamente'

@@ -3,7 +3,7 @@ from PIL import Image
 import base64
 from io import BytesIO
 from langchain_core.messages import HumanMessage
-from langchain_openai import ChatOpenAI
+from llm import create_llm, APIError, LIMIT_MESSAGE
 
 class FoodImageAnalyzerTool(BaseTool):
     name: str = "food_image_analyzer"
@@ -24,9 +24,7 @@ class FoodImageAnalyzerTool(BaseTool):
         incluindo calorias, carboidratos, proteínas e gorduras. Forneça uma descrição nutricional completa da refeição.
         '''
 
-        llm = ChatOpenAI(
-            model='gpt-4o-mini',    
-        )
+        llm = create_llm()
         message = [
             HumanMessage(
                 content=[

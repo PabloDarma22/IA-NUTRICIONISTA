@@ -87,7 +87,7 @@ class UserScopeTests(unittest.TestCase):
 
     def test_agent_binds_tools_and_memory_to_same_identity(self):
         from agent.nutritionist import NutritionistAgent
-        with patch("agent.nutritionist.ChatOpenAI"), patch("agent.nutritionist.SqliteMemory") as memory, patch("agent.nutritionist.initialize_agent"):
+        with patch("agent.nutritionist.create_llm"), patch("agent.nutritionist.SqliteMemory") as memory, patch("agent.nutritionist.initialize_agent"):
             agent = NutritionistAgent(telegram_id=A)
         memory.assert_called_once_with(str(A))
         for tool in agent.tools:

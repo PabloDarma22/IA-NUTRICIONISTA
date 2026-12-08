@@ -116,3 +116,14 @@ valores ausentes, inválidos, repetidos ou sem fuso. Confirme datas reais soment
 com evidência externa, como logs. O relatório do backup local está em
 `backups/20261207-224923/date-audit.json`. O banco fictício continua ativo;
 o banco antigo não foi restaurado.
+
+## OpenRouter gratuito
+
+O provedor de todas as chamadas (conversa, imagens e relatórios) é OpenRouter.
+Preencha `OPENROUTER_API_KEY` no `.env` com uma chave da sua conta OpenRouter.
+Use `OPENROUTER_MODEL=openrouter/free` ou um ID terminado em `:free`.
+Valores vazios e modelos pagos são rejeitados antes da chamada.
+A chave OpenAI antiga não é utilizada. Não há lista de fallback nem retries
+automáticos. Em caso de erro da API, o bot informa a limitação e aguarda uma
+nova mensagem; não tenta outro modelo. Recursos de visão dependem da
+ disponibilidade dos modelos gratuitos. Os testes usam mocks, sem consumir cota.

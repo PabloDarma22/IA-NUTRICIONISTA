@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Optional
 from langchain.tools import BaseTool
-from langchain_openai import ChatOpenAI
+from llm import create_llm, APIError, LIMIT_MESSAGE
 from models import User, weight_history
 from repositories.report import ReportRepository
 from repositories.user import UserRepository
@@ -47,6 +47,8 @@ class ReportTool(BaseTool):
             return f"Relatório gerado com sucesso para {user.name}:\n{report_content}"
 
 
+        except APIError:
+            raise
         except Exception as err:
             return f"Erro para gerar o relatório "
 
@@ -72,7 +74,7 @@ class ReportTool(BaseTool):
         {date}
         '''
 
-        llm = ChatOpenAI(model='gpt-4o-mini')
+        llm = create_llm()
         response = llm.invoke(instructions)
         content = response.content
         if isinstance(content, list):

@@ -3,7 +3,7 @@ import os
 import config
 
 REQUIRED_KEYS = (
-    "OPENAI_API_KEY",
+    "OPENROUTER_API_KEY",
     "TELEGRAM_API_ID",
     "TELEGRAM_API_HASH",
     "TELEGRAM_TOKEN",
