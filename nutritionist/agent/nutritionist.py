@@ -1,4 +1,7 @@
 import os
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from agent.output_parser import ToolActionParser
 from pydantic import SecretStr
 from tabnanny import verbose
 from llm import create_llm, APIError, LIMIT_MESSAGE
@@ -75,8 +78,11 @@ class NutritionistAgent:
             agent=AgentType.STRUCTURED_CHAT_ZERO_SHOT_REACT_DESCRIPTION,
             verbose=True,
             memory=self.memory,
+            handle_parsing_errors=True,
+            max_iterations=5,
             agent_kwargs={
-                'prefix': SYSTEM_PROMPT + '\nUse o histórico para aproveitar os dados já informados. Pergunte somente os dados faltantes. Consulte o perfil antes de solicitar um novo cadastro.',
+                'output_parser': ToolActionParser(),
+                'prefix': SYSTEM_PROMPT + '\nData atual em America/Sao_Paulo: ' + datetime.now(ZoneInfo('America/Sao_Paulo')).date().isoformat() + '. Use essa data para hoje; se o dia do relatório não estiver claro, pergunte. Não invente datas.' + '\nUse o histórico para aproveitar os dados já informados. Pergunte somente os dados faltantes. Consulte o perfil antes de solicitar um novo cadastro.',
                 'memory_prompts': [MessagesPlaceholder(variable_name=MEMORY_KEY)],
             }
         )
