@@ -3,7 +3,8 @@ from pydantic import SecretStr
 from tabnanny import verbose
 from llm import create_llm, APIError, LIMIT_MESSAGE
 import config  # Carrega o .env da raiz antes de inicializar os serviços.
-from chat.memory import SqliteMemory
+from chat.memory import SqliteMemory, MEMORY_KEY
+from langchain_core.prompts import MessagesPlaceholder
 from langchain.agents import initialize_agent, AgentType
 from tools.food_analyser_tool import FoodImageAnalyzerTool
 from tools.user_registration_tool import UserRegistrationTool
@@ -64,7 +65,7 @@ class NutritionistAgent:
             ReportTool()
         ]
 
-        self.tools = [FoodImageAnalyzerTool()] + [
+        self.tools = [
             bind_user_tool(tool, telegram_id) for tool in user_tools
         ]
 
@@ -74,7 +75,10 @@ class NutritionistAgent:
             agent=AgentType.STRUCTURED_CHAT_ZERO_SHOT_REACT_DESCRIPTION,
             verbose=True,
             memory=self.memory,
-            agent_kwargs={'system_message': SYSTEM_PROMPT}
+            agent_kwargs={
+                'prefix': SYSTEM_PROMPT + '\nUse o histórico para aproveitar os dados já informados. Pergunte somente os dados faltantes. Consulte o perfil antes de solicitar um novo cadastro.',
+                'memory_prompts': [MessagesPlaceholder(variable_name=MEMORY_KEY)],
+            }
         )
 
     def run(self, input_text: str) -> str:
@@ -87,3 +91,17 @@ class NutritionistAgent:
             print(err)
             return 'Desculpe não consegui processar a sua solicitação. Tente novamente'
 
+
+    def analyze_photo(self, image_path: str) -> str:
+        """O caminho vem do download do Telegram, nunca de uma escolha do modelo."""
+        try:
+            response = FoodImageAnalyzerTool().invoke({"image_path": image_path})
+            self.memory.save_context(
+                {"input": "Enviei uma foto de uma refeição para análise."},
+                {"output": response},
+            )
+            return response
+        except APIError:
+            return LIMIT_MESSAGE
+        except Exception:
+            return "Não consegui analisar a foto. Tente enviar outra imagem de uma refeição."

@@ -111,6 +111,8 @@ class TelegramIdentityTests(unittest.IsolatedAsyncioTestCase):
             agent.reset_mock()
             await bot.handle_photo(client, message)
             agent.assert_called_once_with(telegram_id=A)
+            agent.return_value.analyze_photo.assert_called_once()
+            agent.return_value.run.assert_not_called()
 
 
 def tearDownModule():

@@ -13,9 +13,9 @@ class FoodImageAnalyzerTool(BaseTool):
     '''
 
     def _run(self, image_path: str) -> str:
-        image = Image.open(image_path)
         buffered = BytesIO()
-        image.save(buffered, format="JPEG")
+        with Image.open(image_path) as image:
+            image.convert("RGB").save(buffered, format="JPEG")
         img_b64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
 
         instructions = '''

@@ -106,7 +106,7 @@ class TelegramBot:
         agent = NutritionistAgent(telegram_id=user_id)
 
         try:
-            response = agent.run(photo_path)
+            response = agent.analyze_photo(photo_path)
         except Exception as e:
             self.logger.error(f"Erro ao processar a mensagem do usuário {user_id}: {e}", exc_info=True)
             response = "Desculpe, ocorreu um erro ao processar sua solicitação. Por favor, tente novamente."
