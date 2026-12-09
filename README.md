@@ -1,129 +1,94 @@
 # IA Nutricionista
 
-O projeto consiste em um agente de Inteligência Artificial projetado para atuar como um nutricionista digital no Telegram, capaz de criar planos alimentares personalizados, analisar refeições enviadas por foto, registrar hábitos alimentares e fornecer relatórios de progresso.
+Bot experimental de acompanhamento alimentar pelo Telegram. Analisa fotos de refeições, apresenta estimativas nutricionais e mantém registros de alimentação, peso e planos alimentares. As sugestões têm finalidade educativa e não substituem o acompanhamento de um nutricionista.
 
-## 🚀 Funcionalidades
+## Instalação e testes locais
 
-- 📸 **Análise de Imagens de Refeições**
-  - O usuário envia uma foto de sua refeição.
-  - O bot identifica os alimentos presentes e gera uma **tabela nutricional**.
+Use Python 3.13 e Poetry. Na raiz de uma cópia nova do projeto, execute:
 
-- 📝 **Planos Alimentares Personalizados**
-  - Baseados em informações como:
-    - Peso, altura, idade, sexo
-    - Objetivo: perder peso, ganhar massa muscular ou manter
-    - Possíveis restrições alimentares ou condições de saúde (ex.: diabetes)
-  - Planos são salvos apenas quando aprovados pelo usuário.
+```sh
+poetry install --no-root
+poetry run python nutritionist/app.py --smoke-test
+poetry run python -m unittest discover -s tests -v
+```
 
-- 🍽 **Registro de Refeições**
-  - O bot registra refeições diárias com calorias, carboidratos, proteínas e gorduras.
-  - Cálculo automático dos valores nutricionais com base na descrição fornecida.
+O teste rápido usa dados fictícios e bancos temporários. Ele simula a geração de texto e verifica o cadastro, o registro de uma refeição, a consulta por dia local e a persistência do relatório. A suíte automatizada cobre também o histórico do agente e o envio multimodal com respostas simuladas. Ambos podem ser executados sem credenciais, sem usar o OpenRouter e sem usar os arquivos locais do autor.
 
-- 📊 **Relatórios Nutricionais**
-  - Geração de relatórios diários sobre consumo calórico e distribuição de macronutrientes.
+### Evidência de validação da entrega
 
-- 👤 **Gestão de Perfil do Usuário**
-  - Cadastro e atualização de dados pessoais (peso, altura, idade, objetivo, condições médicas).
-  - Registro e atualização de peso ao longo do tempo.
+A suíte foi executada em uma cópia limpa, com Python 3.13.18, ambiente virtual novo e dependências instaladas a partir do `poetry.lock`. A cópia usada na validação estava sem `.env`, bancos de dados, sessão do Telegram e credenciais do autor.
 
----
+Com o ambiente virtual ativo, foi executado `python -m unittest discover -s tests -v`. **Resultado: 32 testes executados, OK, código de saída 0.** A execução emitiu avisos de depreciação do LangChain.
 
-## 💡 Como Funciona
+- [Saída integral da execução](validation/unittest-clean.log)
+- [Ambiente, horário e hashes SHA-256 do código testado](validation/unittest-clean.json)
 
-1. O usuário interage com o bot pelo **Telegram**.
-2. O agente coleta informações (peso, altura, idade, objetivo etc.).
-3. O usuário pode:
-   - Enviar fotos de refeições para análise.
-   - Solicitar um plano alimentar.
-   - Registrar refeições manualmente.
-   - Gerar relatórios de consumo.
-4. As informações são salvas e podem ser acessadas para acompanhamento.
+Os hashes identificam a versão testada, incluindo alterações locais ainda sem commit. A disponibilidade real do Telegram e do OpenRouter é verificada pelo roteiro de demonstração a seguir.
 
----
+## Demonstração no Telegram
 
-## 📦 Tecnologias Utilizadas
+Na raiz do projeto, copie o arquivo de exemplo para criar sua configuração local:
 
-- **Python**
-- **Telegram Bot API**
-- **OpenAI / LLM** para processamento de linguagem natural
-- **Reconhecimento de Imagem** para análise de refeições
-- **Banco de Dados Não Relacional** para armazenamento de informações do usuário
+```sh
+cp .env.example .env
+```
 
-## Ambiente local de testes
+Preencha o `.env` com suas próprias credenciais. Variáveis já definidas no ambiente têm precedência sobre o arquivo local.
 
-Instale as dependências com `poetry install --no-root`.
-Em um novo checkout, copie `.env.example` para `.env` e preencha
-`OPENAI_API_KEY`, `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` e `TELEGRAM_TOKEN`.
-O `.env` local existente foi preservado. Ele não deve ser versionado.
-Variáveis exportadas no ambiente têm precedência sobre o `.env`.
+| Variável                                   | Configuração                                                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `OPENROUTER_API_KEY`                      | Chave criada no [painel de chaves do OpenRouter](https://openrouter.ai/keys).                                                    |
+| `OPENROUTER_MODEL`                        | `openrouter/free` ou um identificador terminado em `:free`. O `.env.example` define `OPENROUTER_MODEL=openrouter/free`. |
+| `TELEGRAM_API_ID` e `TELEGRAM_API_HASH` | Credenciais da sua aplicação em [my.telegram.org](https://my.telegram.org).                                                    |
+| `TELEGRAM_TOKEN`                          | Token do bot criado com o [BotFather](https://t.me/BotFather).                                                                   |
 
-Valide a presença das credenciais sem exibir valores:
+Se `OPENROUTER_MODEL` estiver ausente ou definido como `OPENROUTER_MODEL=`, o bot usa `openrouter/free`. Valores compostos apenas por espaços e identificadores de modelos pagos são rejeitados.
+
+Verifique a presença das credenciais e inicie o bot:
 
 ```sh
 poetry run python nutritionist/test_env.py
-```
-
-Inicie o bot a partir da raiz:
-
-```sh
 poetry run python nutritionist/app.py
 ```
 
-Também é possível executar `python app.py` dentro de `nutritionist/`,
-com o mesmo ambiente virtual ativado, ou usar o caminho absoluto de `app.py`.
-O bot faz chamadas reais ao Telegram e à OpenAI usando as credenciais locais.
+1. Abra uma conversa privada com seu bot no Telegram e envie `/start`.
+2. Forneça dados fictícios para cadastrar um perfil e peça para registrar uma refeição.
+3. Peça “Gere meu relatório de hoje” e confira se a refeição aparece no resumo.
+4. Envie a imagem de um prato como foto do Telegram, em vez de anexá-la como documento. Confira se a resposta identifica os alimentos visíveis e apresenta os valores nutricionais como estimativas.
+5. Encerre o processo com **Ctrl+C**.
 
-## Bancos de dados
+O fluxo real depende de conexão com a rede, cota disponível e um modelo gratuito compatível com a solicitação. A análise de fotos requer suporte a imagens. O cliente não faz novas tentativas automáticas nem recorre a modelos pagos. Em caso de erro da API, o bot informa a limitação.
 
-`nutritionist/config.py` define caminhos absolutos a partir da localização do
-código. O diretório de execução não altera os arquivos utilizados:
+## Funcionalidades
 
-- `nutritionist/db.json`: banco TinyDB com dois usuários fictícios e exemplos
-  de plano, refeição, histórico de peso e relatório. Os IDs `900000001` e
-  `900000002` são fictícios; cadastros reais pelo Telegram usam outros IDs.
-- `nutritionist/memory.db`: memória de conversas SQLite existente, preservada.
-  A preparação dos dados fictícios não apaga o histórico de conversas.
-- `.env` na raiz: credenciais locais carregadas pelo módulo de configuração.
+- **Análise de refeições.** Identifica alimentos visíveis em fotos e estima calorias, carboidratos, proteínas e gorduras. Também pode estimar valores com base na descrição de uma refeição.
+- **Perfil e contexto.** Cadastra, consulta e atualiza o perfil e retoma informações fornecidas em mensagens anteriores.
+- **Diário alimentar.** Registra refeições a pedido do usuário. A análise de uma foto e o registro da refeição são operações distintas.
+- **Relatório diário.** Seleciona as refeições e pesagens registradas na data solicitada e gera um resumo.
+- **Acompanhamento de peso.** Registra pesagens e apresenta a medição mais recente na consulta ao perfil.
+- **Planos alimentares e porções.** Sugere planos e ajustes nas porções com base no objetivo informado. Salva o plano quando solicitado e permite consultar o plano salvo mais recente.
 
-Os dois `db.json` anteriores foram copiados para `backups/` em uma subpasta
-com data e hora, mantendo os caminhos relativos originais. A cópia da raiz
-estava vazia e foi removida da localização original para evitar ambiguidade.
-Os backups são locais e ignorados pelo Git. Para restaurar o banco antigo,
-pare o bot e copie `backups/<data-hora>/nutritionist/db.json` para
-`nutritionist/db.json`.
+## Arquitetura
 
-O banco de teste é mutável: interações com o bot alteram seus registros.
+| Componente             | Responsabilidade                                                                |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| Python e Pyrogram      | Receber mensagens e fotos do Telegram e entregar as respostas ao usuário.      |
+| LangChain e OpenRouter | Interpretar pedidos, acionar ferramentas, analisar fotos e redigir relatórios. |
+| TinyDB                 | Armazenar perfis, refeições, pesagens, planos e relatórios em JSON.          |
+| SQLite                 | Armazenar o histórico das conversas por sessão.                               |
 
-## Datas dos registros
+As ferramentas que acessam registros são vinculadas ao identificador do remetente. O processamento de fotos usa a ferramenta de visão diretamente, e o resultado é disponibilizado no histórico para perguntas posteriores.
 
-Refeições (`timestamp`), pesagens (`date`), planos (`created_at`) e relatórios
-(`date`) geram a data no momento de cada criação, em UTC. Os repositórios gravam
-strings ISO 8601 com sufixo `Z` (por exemplo, `2026-12-07T12:30:00.123456Z`),
-com frações de segundo quando presentes. Datas explícitas existentes são
-respeitadas; a correção não reescreve registros nem backups.
+## Armazenamento e datas
 
-Os quatro modelos antigos calculavam o default ao importar o módulo. Por isso,
-a data real de criação de um registro legado não pode ser confirmada apenas
-pelo JSON, mesmo quando a data é válida e não se repete. Não substitua essas
-datas pela data de hoje. Para auditar um banco antigo sem modificá-lo:
+Uma instalação nova cria seus próprios arquivos. O módulo `nutritionist/config.py` resolve os caminhos dos bancos a partir da localização do código. O TinyDB usa `nutritionist/db.json` e o histórico SQLite usa `nutritionist/memory.db`. O `.env`, os bancos locais e a sessão do Telegram são ignorados pelo Git.
+
+As datas de novos registros são gravadas em ISO 8601, em UTC. “Hoje” e datas informadas sem fuso representam dias civis em `America/Sao_Paulo`. A filtragem por dia considera a data após converter os instantes armazenados para esse fuso. Registros legados sem fuso são preservados e ficam fora dos filtros por dia, pois o instante original não pode ser determinado com segurança.
+
+Para auditar um banco legado sem alterar seus registros, substitua o caminho de exemplo pelo caminho do arquivo a verificar:
 
 ```sh
-poetry run python scripts/audit_legacy_dates.py backups/<data-hora>/nutritionist/db.json
+poetry run python scripts/audit_legacy_dates.py caminho/para/db.json
 ```
 
-A auditoria sinaliza cada registro legado como data real desconhecida e destaca
-valores ausentes, inválidos, repetidos ou sem fuso. Confirme datas reais somente
-com evidência externa, como logs. O relatório do backup local está em
-`backups/20261207-224923/date-audit.json`. O banco fictício continua ativo;
-o banco antigo não foi restaurado.
-
-## OpenRouter gratuito
-
-O provedor de todas as chamadas (conversa, imagens e relatórios) é OpenRouter.
-Preencha `OPENROUTER_API_KEY` no `.env` com uma chave da sua conta OpenRouter.
-Use `OPENROUTER_MODEL=openrouter/free` ou um ID terminado em `:free`.
-Valores vazios e modelos pagos são rejeitados antes da chamada.
-A chave OpenAI antiga não é utilizada. Não há lista de fallback nem retries
-automáticos. Em caso de erro da API, o bot informa a limitação e aguarda uma
-nova mensagem; não tenta outro modelo. Recursos de visão dependem da
- disponibilidade dos modelos gratuitos. Os testes usam mocks, sem consumir cota.
+A auditoria destaca datas ausentes, inválidas, repetidas ou sem fuso. Em versões antigas, a data padrão podia ser calculada quando o módulo era carregado. Mesmo um valor ISO válido pode, portanto, não representar a data real de criação de um registro legado.

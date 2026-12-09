@@ -10,3 +10,6 @@ memory.db-*
 *.session
 *.session-*
 storage/
+
+# Bancos locais: criados automaticamente na primeira execução
+db.json

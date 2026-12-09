@@ -1,0 +1,69 @@
+
+
+[1m> Entering new AgentExecutor chain...[0m
+[32;1m[1;3mOlá, Ana.[0m
+
+[1m> Finished chain.[0m
+
+
+[1m> Entering new AgentExecutor chain...[0m
+[32;1m[1;3mVocê informou 30 anos.[0m
+
+[1m> Finished chain.[0m
+
+
+[1m> Entering new AgentExecutor chain...[0m
+[32;1m[1;3mOlá, Ana.[0m
+
+[1m> Finished chain.[0m
+
+
+[1m> Entering new AgentExecutor chain...[0m
+[32;1m[1;3m{"action":"report_tool","action_input":{"report_date":"2025-01-24"}}[0m
+Observation: [38;5;200m[1;3mRelatório fictício[0m
+Thought:[32;1m[1;3m{"action":"Final Answer","action_input":"Relatório concluído."}[0m
+
+[1m> Finished chain.[0m
+
+test_history_reaches_model_after_recreating_agent (test_conversation_photo.ConversationPhotoTests.test_history_reaches_model_after_recreating_agent) ... /private/tmp/nutri-delivery-58v8ir0j/nutritionist/chat/memory.py:14: LangChainDeprecationWarning: Please see the migration guide at: https://python.langchain.com/docs/versions/migrating_memory/
+  self.history = ConversationBufferMemory(
+/private/tmp/nutri-delivery-58v8ir0j/nutritionist/agent/nutritionist.py:75: LangChainDeprecationWarning: LangChain agents will continue to be supported, but it is recommended for new use cases to be built with LangGraph. LangGraph offers a more flexible and full-featured framework for building agents, including support for tool-calling, persistence of state, and human-in-the-loop workflows. For details, refer to the `LangGraph documentation <https://langchain-ai.github.io/langgraph/>`_ as well as guides for `Migrating from AgentExecutor <https://python.langchain.com/docs/how_to/migrate_agent/>`_ and LangGraph's `Pre-built ReAct agent <https://langchain-ai.github.io/langgraph/how-tos/create-react-agent/>`_.
+  self.agent= initialize_agent(
+ok
+test_photo_is_sent_as_image_and_analysis_is_saved (test_conversation_photo.ConversationPhotoTests.test_photo_is_sent_as_image_and_analysis_is_saved) ... ok
+test_photo_quota_does_not_fallback_or_save_failed_analysis (test_conversation_photo.ConversationPhotoTests.test_photo_quota_does_not_fallback_or_save_failed_analysis) ... ok
+test_orders_by_creation_instant_not_insertion_or_iso_text (test_diet_plan.DietPlanTests.test_orders_by_creation_instant_not_insertion_or_iso_text) ... ok
+test_save_two_plans_and_query_latest_through_tool (test_diet_plan.DietPlanTests.test_save_two_plans_and_query_latest_through_tool) ... ok
+test_user_without_plan_returns_none (test_diet_plan.DietPlanTests.test_user_without_plan_returns_none) ... ok
+test_free_only (test_openrouter.OpenRouterTests.test_free_only) ... ok
+test_limit_stops_agent (test_openrouter.OpenRouterTests.test_limit_stops_agent) ... ok
+test_identical_profile_does_not_report_update_success (test_profile_update.ProfileUpdateTests.test_identical_profile_does_not_report_update_success) ... ok
+test_missing_profile_returns_false_without_creating_record (test_profile_update.ProfileUpdateTests.test_missing_profile_returns_false_without_creating_record) ... ok
+test_register_change_goal_and_query_persisted_profile (test_profile_update.ProfileUpdateTests.test_register_change_goal_and_query_persisted_profile) ... ok
+test_tool_does_not_report_success_when_update_fails (test_profile_update.ProfileUpdateTests.test_tool_does_not_report_success_when_update_fails) ... ok
+test_each_creation_has_current_date_and_consistent_persisted_iso (test_record_dates.RecordDateTests.test_each_creation_has_current_date_and_consistent_persisted_iso) ... ok
+test_explicit_existing_dates_are_preserved (test_record_dates.RecordDateTests.test_explicit_existing_dates_are_preserved) ... ok
+test_legacy_audit_identifies_uncertainty_without_changing_data (test_record_dates.RecordDateTests.test_legacy_audit_identifies_uncertainty_without_changing_data) ... ok
+test_local_midnight_boundaries (test_timezone.TimezoneTests.test_local_midnight_boundaries) ... ok
+test_action_inside_final_answer_is_executed (test_tool_action_parser.ToolActionParserTests.test_action_inside_final_answer_is_executed) ... ok
+test_agent_executes_report_action_before_replying (test_tool_action_parser.ToolActionParserTests.test_agent_executes_report_action_before_replying) ... ok
+test_bare_and_fenced_actions (test_tool_action_parser.ToolActionParserTests.test_bare_and_fenced_actions) ... ok
+test_invalid_action_is_not_displayed (test_tool_action_parser.ToolActionParserTests.test_invalid_action_is_not_displayed) ... ok
+test_meals_and_reports_match_only_requested_user_and_day (test_user_day_filter.UserDayFilterTests.test_meals_and_reports_match_only_requested_user_and_day) ... ok
+test_no_matches_returns_empty_list (test_user_day_filter.UserDayFilterTests.test_no_matches_returns_empty_list) ... ok
+test_report_generation_receives_only_requested_user_and_day (test_user_day_filter.UserDayFilterTests.test_report_generation_receives_only_requested_user_and_day) ... ok
+test_text_and_photo_use_sender_id (test_user_scope.TelegramIdentityTests.test_text_and_photo_use_sender_id) ... Executing <Task finished name='Task-2' coro=<TelegramIdentityTests.test_text_and_photo_use_sender_id() done, defined at /private/tmp/nutri-delivery-58v8ir0j/tests/test_user_scope.py:100> result=None created at /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py:101> took 1.019 seconds
+ok
+test_agent_binds_tools_and_memory_to_same_identity (test_user_scope.UserScopeTests.test_agent_binds_tools_and_memory_to_same_identity) ... ok
+test_model_cannot_supply_another_identity_to_any_tool (test_user_scope.UserScopeTests.test_model_cannot_supply_another_identity_to_any_tool) ... ok
+test_reads_and_updates_stay_with_sender (test_user_scope.UserScopeTests.test_reads_and_updates_stay_with_sender) ... ok
+test_reports_receive_only_sender_records (test_user_scope.UserScopeTests.test_reports_receive_only_sender_records) ... ok
+test_latest_weight_by_date_and_user_not_insertion_order (test_weight_history.WeightHistoryTests.test_latest_weight_by_date_and_user_not_insertion_order) ... ok
+test_profile_uses_registered_weight_without_history (test_weight_history.WeightHistoryTests.test_profile_uses_registered_weight_without_history) ... ok
+test_two_weighings_persist_dates_history_and_latest_profile_weight (test_weight_history.WeightHistoryTests.test_two_weighings_persist_dates_history_and_latest_profile_weight) ... ok
+test_unknown_user_does_not_create_weighing (test_weight_history.WeightHistoryTests.test_unknown_user_does_not_create_weighing) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.300s
+
+OK

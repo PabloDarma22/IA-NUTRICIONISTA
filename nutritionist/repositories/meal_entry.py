@@ -1,3 +1,4 @@
+from dates import on_day
 from typing import Optional, List
 from tinydb import Query
 from models import MealEntry
@@ -35,13 +36,12 @@ class MealEntryRepository(BaseRepository):
 
 
     def get_meal_entries_by_user_and_date(self, user_id: int, date: datetime) -> List[MealEntry]:
-        target_date = date.date()
 
         MealEntryQuery = Query()
         results = self.meal_entry_table.search(
             (MealEntryQuery.user_id == user_id) &
             MealEntryQuery.timestamp.test(
-                lambda value: datetime.fromisoformat(value).date() == target_date
+                lambda value: on_day(value, date)
             )
         )
         return [MealEntry(**entry) for entry in results]

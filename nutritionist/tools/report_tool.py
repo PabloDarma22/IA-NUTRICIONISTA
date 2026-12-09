@@ -1,3 +1,4 @@
+from dates import on_day
 from datetime import datetime
 from typing import Optional
 from langchain.tools import BaseTool
@@ -37,7 +38,7 @@ class ReportTool(BaseTool):
             weight_history = [
                 entry
                 for entry in self._weight_history_repo.get_weight_history(telegram_id)
-                if entry.date.date() == requested_date.date()
+                if on_day(entry.date, requested_date)
             ]
 
             report_content = self._generate_report_content(user, meal_entries, weight_history, report_date)

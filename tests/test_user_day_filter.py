@@ -34,7 +34,7 @@ class UserDayFilterTests(unittest.TestCase):
             for day in DAYS:
                 # Inclui os limites inicial e final de cada dia.
                 for time in ("00:00:00", "23:59:59.999999"):
-                    stamp = f"{day}T{time}Z"
+                    stamp = f"{day}T{time}-03:00"
                     marker = f"{user}/{day}/{time}"
                     self.db.table("meal_entries").insert(MealEntry(user_id=user, timestamp=stamp, meal_description=marker).model_dump(mode="json"))
                     self.db.table("reports").insert(Report(user_id=user, date=stamp, content=marker).model_dump(mode="json"))

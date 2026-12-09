@@ -1,3 +1,4 @@
+from dates import on_day
 from typing import Optional, List
 from tinydb import Query
 from models import Report
@@ -24,7 +25,7 @@ class ReportRepository(BaseRepository):
         ReportQuery = Query()
         results = self.report_table.search(
             (ReportQuery.user_id == user_id) &
-            (ReportQuery.date.test(lambda d: datetime.fromisoformat(d).date() == date.date()))
+            (ReportQuery.date.test(lambda d: on_day(d, date)))
         )
         return [Report(**report) for report in results]
 

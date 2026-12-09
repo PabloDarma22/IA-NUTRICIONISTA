@@ -9,7 +9,7 @@ LIMIT_MESSAGE = "O serviço gratuito de IA está indisponível ou atingiu a cota
 
 
 def create_llm():
-    model = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip()
+    model = (os.getenv("OPENROUTER_MODEL") or "openrouter/free").strip()
     if model != "openrouter/free" and not re.fullmatch(r"[\w.-]+/[\w.:-]+:free", model):
         raise ValueError("OPENROUTER_MODEL deve ser openrouter/free ou um ID terminado em :free.")
     key = os.getenv("OPENROUTER_API_KEY", "").strip()

@@ -15,7 +15,7 @@ class OpenRouterTests(unittest.TestCase):
                 self.assertEqual(0, client.call_args.kwargs['max_retries'])
                 self.assertEqual('https://openrouter.ai/api/v1', client.call_args.kwargs['base_url'])
                 self.assertNotIn('extra_body', client.call_args.kwargs)
-        for model in ['openrouter/auto','gpt-4o-mini','vendor/paid','', 'vendor/model:free,paid']:
+        for model in ['openrouter/auto','gpt-4o-mini','vendor/paid', 'vendor/model:free,paid']:
             with patch.dict(os.environ, OPENROUTER_MODEL=model, OPENROUTER_API_KEY='test'), self.assertRaises(ValueError):
                 create_llm()
 
